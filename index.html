@@ -333,13 +333,19 @@
                   opportunities, examine tensions across approaches, and surface open questions.
                 </p>
               </div>
-              <div class="activity-visual sticky-wall" aria-label="Example of a shared reflection board">
-                <ul class="stickies">
-                  <li class="tint-yellow">Common opportunities</li>
-                  <li class="tint-pink">Context-specific opportunities</li>
-                  <li class="tint-mint">Tensions across approaches</li>
-                  <li class="tint-lavender">Open questions</li>
+              <div class="activity-visual share-board" id="share-board">
+                <ul class="sb-grid" aria-label="Shared reflection board">
+                  <li class="sb-zone tint-yellow"><span class="sb-title">Common opportunities</span><div class="sb-notes" aria-hidden="true"></div></li>
+                  <li class="sb-zone tint-pink"><span class="sb-title">Context-specific opportunities</span><div class="sb-notes" aria-hidden="true"></div></li>
+                  <li class="sb-zone tint-mint"><span class="sb-title">Tensions across approaches</span><div class="sb-notes" aria-hidden="true"></div></li>
+                  <li class="sb-zone tint-lavender"><span class="sb-title">Open questions</span><div class="sb-notes" aria-hidden="true"></div></li>
                 </ul>
+                <p class="sb-legend" aria-hidden="true">
+                  <span><i style="background:#EE7D9E"></i>Group 1</span>
+                  <span><i style="background:#F6AA64"></i>Group 2</span>
+                  <span><i style="background:#9C8CE0"></i>Group 3</span>
+                  <span><i style="background:#5DBB94"></i>Group 4</span>
+                </p>
               </div>
             </article>
           </div>
@@ -695,6 +701,60 @@
         });
 
         render(false);
+      })();
+
+      // ---- Activity 3: groups post their notes onto the shared board, one after another (looping) ----
+      (function () {
+        const root = document.getElementById('share-board');
+        if (!root) return;
+        const zones = Array.from(root.querySelectorAll('.sb-notes'));
+        const groups = ['#EE7D9E', '#F6AA64', '#9C8CE0', '#5DBB94'];
+        // [zone, group, x%, y%, tilt] — each zone collects notes from several groups
+        const plan = [
+          [0, 0, 6, 8, -4], [1, 1, 52, 4, 3], [3, 2, 8, 6, 2], [2, 3, 50, 10, -3],
+          [0, 2, 50, 26, 3], [1, 3, 10, 32, -2], [2, 0, 6, 40, 4], [3, 1, 52, 30, -4],
+          [0, 3, 22, 52, -1], [3, 0, 30, 54, 3], [1, 2, 44, 58, 2], [2, 1, 34, 62, -2]
+        ];
+        const notes = plan.map(([z, g, x, y, r]) => {
+          const n = document.createElement('div');
+          n.className = 'sb-note';
+          n.style.left = x + '%';
+          n.style.top = y + '%';
+          n.style.setProperty('--tilt', r + 'deg');
+          n.innerHTML = '<i style="background:' + groups[g] + '"></i><b></b><b></b><b class="short"></b>';
+          zones[z].appendChild(n);
+          return n;
+        });
+
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          notes.forEach((n) => n.classList.add('is-in'));
+          return;
+        }
+        let timer = 0, step = 0, running = false;
+        function tick() {
+          if (step < notes.length) {
+            notes[step++].classList.add('is-in');
+            timer = setTimeout(tick, 620);
+          } else {
+            // hold the full board, then clear it softly and start over
+            timer = setTimeout(() => {
+              root.classList.add('is-clearing');
+              timer = setTimeout(() => {
+                notes.forEach((n) => n.classList.remove('is-in'));
+                root.classList.remove('is-clearing');
+                step = 0;
+                timer = setTimeout(tick, 700);
+              }, 900);
+            }, 4200);
+          }
+        }
+        function play() { if (!running) { running = true; timer = setTimeout(tick, 400); } }
+        function pause() { running = false; clearTimeout(timer); }
+        if ('IntersectionObserver' in window) {
+          new IntersectionObserver((es) => es.forEach((e) => (e.isIntersecting ? play() : pause())), { threshold: 0.3 }).observe(root);
+        } else {
+          notes.forEach((n) => n.classList.add('is-in'));
+        }
       })();
 
       // ---- About headline: letters of the accent line ripple up one after another ----
