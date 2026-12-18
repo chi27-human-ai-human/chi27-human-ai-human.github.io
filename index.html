@@ -4,468 +4,601 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>From Human-AI to Human-AI-Human: Designing Generative AI for Users and the People Affected by Their Use</title>
-    <meta name="description" content="Workshop on designing AI for users and affected others." />
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f5efe8'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-size='38'%3E🤖%3C/text%3E%3C/svg%3E" />
+    <meta name="description" content="CHI 2027 workshop on designing generative AI for users and the people affected by their use." />
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23EE7D9E'/%3E%3Cstop offset='1' stop-color='%23F6AA64'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Cpath d='M32 12c2 12 8 18 20 20-12 2-18 8-20 20-2-12-8-18-20-20 12-2 18-8 20-20z' fill='%23fff'/%3E%3C/svg%3E" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styles.css" />
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Shared drawing definitions for the hero and spot illustrations -->
+    <svg class="svg-defs" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- paper-like grain laid over colour fields -->
+        <filter id="grain" x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="7" stitchTiles="stitch" result="noise" />
+          <feColorMatrix in="noise" type="matrix" values="0 0 0 0 0.12  0 0 0 0 0.16  0 0 0 0 0.27  1.9 0 0 0 -0.92" result="speckle" />
+          <feComposite in="speckle" in2="SourceGraphic" operator="in" result="grained" />
+          <feMerge><feMergeNode in="SourceGraphic" /><feMergeNode in="grained" /></feMerge>
+        </filter>
+        <!-- slight hand-drawn wobble for line work -->
+        <filter id="wobble" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="4" result="w" />
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="wobble-sm" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="9" result="w" />
+          <feDisplacementMap in="SourceGraphic" in2="w" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id="glow" x="-60%" y="-60%" width="220%" height="220%">
+          <feGaussianBlur stdDeviation="26" />
+        </filter>
+        <filter id="glow-sm" x="-80%" y="-80%" width="260%" height="260%">
+          <feGaussianBlur stdDeviation="7" />
+        </filter>
+        <radialGradient id="orb-fill" cx="0.4" cy="0.36" r="0.7">
+          <stop offset="0" stop-color="#FFF8EE" />
+          <stop offset="0.42" stop-color="#F9BB80" />
+          <stop offset="1" stop-color="#EE7D9E" />
+        </radialGradient>
+        <!-- a head-and-shoulders profile facing right; mirror with scale(-1 1) -->
+        <path id="profile" d="M-60 560 C-50 470 -10 425 30 400 C36 372 32 352 22 330 C10 270 -10 200 10 140 C30 70 90 30 150 35 C210 40 245 85 250 130 C252 150 250 165 256 178 C262 190 285 208 288 222 C290 231 280 234 268 236 C266 244 272 250 270 256 C278 260 276 268 266 271 C274 277 272 285 262 287 C262 301 257 313 240 318 C225 322 206 322 196 331 C190 346 192 366 202 388 C252 402 330 440 350 560 Z" />
+        <path id="hair" d="M152 33 C90 28 26 72 8 142 C-4 196 8 248 38 282 C52 226 64 166 112 118 C152 80 206 74 247 100 C234 58 198 36 152 33 Z" />
+      </defs>
+    </svg>
+
     <div class="site-shell" id="top">
       <header class="topbar">
-        <a class="brand-wrap" href="#top" aria-label="Back to top">
-          <div class="brand-mark">✦</div>
-          <span class="brand-text">CHI 2027 Workshop</span>
-        </a>
+        <div class="brand-wrap">
+          <a class="brand-chi" href="https://chi2027.acm.org/" target="_blank" rel="noopener">
+            <img src="./assets/chi2027-logo.svg" alt="ACM CHI 2027 conference website" width="84" height="34" />
+          </a>
+          <a class="brand-text" href="#top" aria-label="CHI 2027 Workshop, back to top">CHI 2027 Workshop</a>
+        </div>
 
         <nav class="main-nav" aria-label="Main navigation">
-          <a href="#overview">Overview</a>
-          <a href="#dates">Important Dates</a>
+          <a href="#top">About</a>
+          <a href="#activities">Activities</a>
+          <a href="#attend">Who Should Come</a>
           <a href="#cfp">Call for Participation</a>
-          <a href="#activities">Workshop Activities</a>
           <a href="#team">Organizers</a>
         </nav>
 
-        <a class="nav-button" href="https://forms.gle/64aDKgznTtzQQNy68" target="_blank" rel="noreferrer">Join Us</a>
+        <a class="nav-button" href="https://forms.gle/64aDKgznTtzQQNy68" target="_blank" rel="noreferrer">Join Us<span class="visually-hidden"> (opens Google Form in a new tab)</span></a>
       </header>
 
-      <main class="landing-page">
-        <section class="masthead">
-          <!-- <p class="eyebrow">HEARTS @ CHI 2027</p> -->
-          <h1>
-            <span class="gradient-text">From Human-AI</span>
-            <span class="separator">to</span>
-            <span class="highlight-text">Human-AI-Human</span>
+      <main id="main" class="landing-page">
+        <!-- ============ HERO ============ -->
+        <section class="masthead" aria-labelledby="page-title">
+          <h1 id="page-title">
+            <span class="hero-line"><span class="gradient-text">From Human-AI</span> <span class="separator">to</span></span>
+            <span class="hero-line"><span class="highlight-text">Human-AI-Human</span></span>
           </h1>
           <p class="subtitle">Designing Generative AI for Users and the People Affected by Their Use</p>
-          <p class="meta">Pittsburgh, PA, USA | May 10–14, 2027 | One-Day, In Person</p>
-        </section>
-
-        <!-- <section id="submissions" class="content-section">
-          <h2>Accepted Submissions</h2>
-          <p class="section-note">Our workshop is open door! All CHI 2027 attendees are welcome to join for both or one of our sessions.</p>
-
-          <div class="submission-list">
-            <article class="submission-row">
-              <div class="submission-type">Position Paper</div>
-              <div class="submission-copy">
-                <h3>Bringing Human Values into AI Decision Support</h3>
-                <p>Jini Kim (CHI 2027 Workshop)</p>
-              </div>
-            </article>
-
-            <article class="submission-row">
-              <div class="submission-type">Concurrent Submission</div>
-              <div class="submission-copy">
-                <h3>Scaling Human-Centered AI Red Teaming</h3>
-                <p>Feifei Han, Jane L. E. (National University of Singapore)</p>
-              </div>
-            </article>
-          </div>
-        </section> -->
-
-        <section id="overview" class="content-section">
-          <h2>About the Workshop</h2>
-
-          <p>
-            Generative AI (GenAI) increasingly shapes decisions, actions, and outputs that affect people beyond those
-            who directly interact with it. Yet GenAI use that serves a direct user’s goals may not account for the
-            needs, contexts, and relationships of those who ultimately experience its consequences, negatively affecting
-            their experiences, well-being, and relationships.
+          <p class="event-details">
+            <span>May 10–14, 2027</span><span class="sep" aria-hidden="true">|</span><span>Pittsburgh</span><span class="sep" aria-hidden="true">|</span><span>In Person</span>
           </p>
+          <p class="event-note">CHI 2027 conference dates · workshop date TBD</p>
 
-          <div class="about-perspective">
-            <p>
-              Moving beyond a focus on direct Human–AI interaction, this workshop advances a
-              <strong>Human–AI–Human perspective</strong>, asking:
-            </p>
-            <blockquote class="research-question">
-              <!-- <span class="research-question-label">Central Question</span> -->
-              <p>
-                How should GenAI be designed and developed to better account for other people and relationships affected by
-                users’ <span class="nowrap">AI-assisted</span> decisions, actions, and outputs?
-              </p>
-            </blockquote>
-            <p>
-              Addressing this question opens a broader research and design space spanning GenAI interactions and
-              interventions, affected others’ participation in shaping and contesting GenAI use, and support beyond the interface.
-            </p>
+          <div class="hero-actions">
+            <a class="form-button" href="#cfp">
+              Call for Participation
+              <svg class="form-button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
           </div>
 
-          <div class="about-outcomes">
-            <h3>Expected Outcomes</h3>
-            <p>
-              Bringing together researchers and practitioners from academia, industry, and nonprofits, we aim to develop
-              two outcomes:
-            </p>
-            <div class="outcome-grid">
-              <article class="outcome-card">
-                <span class="outcome-number">01</span>
-                <h4>A Cross-Domain Collection of Cases &amp; Challenges</h4>
-                <p>
-                  Concrete cases documenting diverse settings in which direct users’ GenAI use affects others, including
-                  the impacts, challenges, and open research questions these cases raise.
-                </p>
-              </article>
-              <article class="outcome-card">
-                <span class="outcome-number">02</span>
-                <h4>Future Research &amp; Design Directions</h4>
-                <p>
-                  Directions for GenAI systems, interactions, and interventions that help users account for affected others and enable affected others to shape or contest GenAI use, as well as broader support when these challenges cannot reasonably be addressed through the interface or by direct users alone.
-                </p>
-              </article>
-            </div>
-            <p>
-              Following the workshop, we will develop the case collection into a publicly available Human–AI–Human case library and synthesize the research and design directions into a workshop report. More broadly, we aim to build a cross-sector community around this emerging research space.
-            </p>
-          </div>
         </section>
 
-        <section id="dates" class="content-section dates-section">
-          <h2>Important Dates</h2>
-          <div class="dates-layout">
-            <div class="info-card-panel">
-              <ul class="date-list">
-                <li>
-                  <span class="date-label">Submission Deadline</span>
-                  <span class="date-value">
-                    Around February 11, 2027 (AoE)
-                    <span class="date-note">Exact date TBD</span>
-                  </span>
-                </li>
-                <li>
-                  <span class="date-label">Notification</span>
-                  <span class="date-value">
-                    At least one week<br class="date-break" />
-                    before the CHI 2027 Early Registration Deadline
-                  </span>
-                </li>
-                <li>
-                  <span class="date-label">Workshop Date</span>
-                  <span class="date-value">
-                    May 10–14, 2027
-                    <span class="date-note">Exact date TBD</span>
-                  </span>
-                </li>
-              </ul>
+        <!-- ============ IMPORTANT DATES ============ -->
+        <section id="dates" class="dates-strip reveal" aria-labelledby="dates-title">
+          <h2 id="dates-title" class="dates-title">Important Dates</h2>
+          <div class="dates-row">
+            <div class="date-item">
+              <span class="date-label">Submission deadline</span>
+              <span class="date-value">Around February 11, 2027 (AoE)</span>
+              <span class="date-note">Tentative · exact date TBD</span>
             </div>
-
-            <aside class="countdown-panel" aria-live="polite">
-              <div class="countdown-label">Submission Countdown</div>
-              <p class="countdown-note">(Tentative, exact deadline TBD)</p>
-              <div class="countdown-grid">
-                <div class="time-box">
-                  <span id="countdown-days">00</span>
-                  <small>Days</small>
-                </div>
-                <div class="time-box">
-                  <span id="countdown-hours">00</span>
-                  <small>Hours</small>
-                </div>
-                <div class="time-box">
-                  <span id="countdown-minutes">00</span>
-                  <small>Minutes</small>
-                </div>
+            <div class="date-item">
+              <span class="date-label">Notification</span>
+              <span class="date-value">At least one week before the CHI 2027 Early Registration Deadline</span>
+            </div>
+            <div class="date-item countdown">
+              <span class="date-label" id="countdown-label">Countdown to tentative deadline</span>
+              <div class="countdown-grid" role="group" aria-labelledby="countdown-label">
+                <div class="time-box"><span id="countdown-days">00</span><small>days</small></div>
+                <div class="time-box"><span id="countdown-hours">00</span><small>hours</small></div>
+                <div class="time-box"><span id="countdown-minutes">00</span><small>min</small></div>
               </div>
-            </aside>
+            </div>
           </div>
         </section>
 
-        <section id="cfp" class="content-section cfp-section">
-          <h2>Call for Participation</h2>
+        <!-- ============ ABOUT ============ -->
+        <section id="overview" class="content-section about-section" aria-label="About the workshop">
+          <h2 class="about-title reveal">
+            One person uses AI.
+            <span class="about-title-accent">Others experience its consequences.</span>
+          </h2>
+          <p class="about-body reveal">
+            Generative AI is increasingly shaping how we create, collaborate, make decisions, and act. As AI becomes more
+            agentic, it can even make decisions and take actions on our behalf. Yet what serves the goals of direct users
+            may not align with the needs, preferences, or circumstances of those affected.
+          </p>
+          <p class="about-question reveal">
+            What would it mean to design AI not only for its users, but also for the people affected by its use?
+          </p>
+          <p class="about-aim reveal">
+            Together, we aim to build a Human–AI–Human case library and develop a shared research and design agenda.
+          </p>
+        </section>
 
-          <div class="cfp-block">
-            <p>
-              GenAI increasingly enables users to generate and act in ways that affect others. This workshop explores
-              research and design opportunities from a <em>Human–AI–Human</em> perspective, focusing on how GenAI could
-              help users account for the people and relationships affected by their AI-assisted decisions, actions, and
-              outputs. Through group discussions and design activities, participants will map cases and challenges,
-              identify research directions for AI interactions that account for affected others during GenAI use, examine
-              key tensions and open questions, and explore support beyond the interface.
-            </p>
-            <p class="cfp-intro">
-              We welcome researchers, designers, practitioners, and community partners interested in this emerging space.
+        <!-- ============ ACTIVITIES ============ -->
+        <section id="activities" class="content-section activities-section" aria-labelledby="activities-title">
+          <div class="section-head reveal">
+            <p class="eyebrow">Workshop Activities</p>
+            <h2 id="activities-title">How the Day Unfolds</h2>
+            <p class="lead">Two 90-minute sessions with a 20-minute break. Groups of 4–6 each focus on a single case and build on it across the activities.</p>
+          </div>
+
+          <div class="schedule reveal">
+            <div class="schedule-group" style="--min: 90">
+              <p class="schedule-label">Session 1 <span>· 90 min</span></p>
+              <ol class="schedule-blocks">
+                <li class="block tint-pink" style="--min: 30">
+                  <span class="block-title">Introduction &amp; Framing</span>
+                  <span class="block-time">30 min</span>
+                </li>
+                <li class="block tint-peach" style="--min: 60">
+                  <a href="#activity-1">
+                    <span class="block-kicker">Activity 1</span>
+                    <span class="block-title">Mapping the Problem Space</span>
+                    <span class="block-time">60 min</span>
+                  </a>
+                </li>
+              </ol>
+            </div>
+
+            <div class="schedule-group schedule-break" style="--min: 20">
+              <p class="schedule-label" aria-hidden="true">&nbsp;</p>
+              <ol class="schedule-blocks">
+                <li class="block block-break" style="--min: 20">
+                  <span class="block-title">Break</span>
+                  <span class="block-time">20 min</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="schedule-group" style="--min: 90">
+              <p class="schedule-label">Session 2 <span>· 90 min</span></p>
+              <ol class="schedule-blocks">
+                <li class="block tint-mint" style="--min: 60">
+                  <a href="#activity-2">
+                    <span class="block-kicker">Activity 2</span>
+                    <span class="block-title">Exploring Research and Design Opportunities</span>
+                    <span class="block-time">60 min</span>
+                  </a>
+                </li>
+                <li class="block block-tight tint-lavender" style="--min: 20">
+                  <a href="#activity-3">
+                    <span class="block-kicker">Activity 3</span>
+                    <span class="block-title">Sharing and Collective Reflection</span>
+                    <span class="block-time">20 min</span>
+                  </a>
+                </li>
+                <li class="block block-short tint-yellow" style="--min: 10">
+                  <span class="block-title">Closing</span>
+                  <span class="block-time">10 min</span>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+          <div class="activity-list">
+            <!-- Activity 1 -->
+            <article id="activity-1" class="activity reveal">
+              <div class="activity-copy">
+                <svg class="spot" viewBox="0 0 240 150" role="img" aria-label="A person studies a shared sheet on which a few people are loosely mapped and linked by hand-drawn lines">
+                  <g filter="url(#grain)">
+                    <path d="M18 120 C0 70 40 22 104 24 C172 26 236 52 232 102 C228 146 160 156 100 150 C52 146 30 140 18 120 Z" fill="#FFE7D2" />
+                    <g transform="translate(6 40) scale(0.21)"><use href="#profile" fill="#F59284" transform="translate(20 12)" /><use href="#hair" fill="#D9627F" /></g>
+                    <rect x="98" y="34" width="122" height="90" rx="14" transform="rotate(4 159 79)" fill="#FFFBF6" />
+                    <circle cx="126" cy="62" r="10" fill="#F59284" />
+                    <circle cx="192" cy="58" r="9" fill="#C9BCF0" />
+                    <circle cx="176" cy="104" r="11" fill="#9ED3BA" />
+                    <circle cx="136" cy="104" r="7" fill="#F6B98A" />
+                  </g>
+                  <g fill="none" stroke="#1F2A44" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-sm)">
+                    <g transform="translate(6 40) scale(0.21)" stroke-width="9"><use href="#profile" /><path d="M216 168 q11 6 22 0" /></g>
+                    <rect x="98" y="34" width="122" height="90" rx="14" transform="rotate(4 159 79)" stroke-width="1.6" />
+                    <path d="M136 60 C152 48 168 48 182 56 M132 70 C140 86 154 98 164 102 M190 68 C188 82 186 90 182 94 M143 104 L164 104" stroke-width="1.4" stroke="#E36F7E" />
+                  </g>
+                </svg>
+                <p class="activity-meta">Activity 1 · 60 min</p>
+                <h3>Mapping the Problem Space</h3>
+                <p>
+                  Explore real-world cases where one person’s use of GenAI affects others. Map the people, relationships, and
+                  AI-assisted actions involved, and identify key challenges across settings.
+                </p>
+              </div>
+
+              <div class="activity-visual carousel" role="region" aria-roledescription="carousel" aria-label="Example cases">
+                <div class="deck">
+                  <article class="deck-card" aria-roledescription="slide" aria-label="1 of 5: Collaboration">
+                    <span class="deck-num">01 / 05</span>
+                    <h4>Collaboration</h4>
+                    <dl class="deck-facts"><div><dt>Direct user</dt><dd>Collaborator A</dd></div><div><dt>AI-assisted output</dt><dd>Drafts, notes, and ideas for shared work</dd></div><div><dt>Affected others</dt><dd>Collaborator B</dd></div><div><dt>Relationship at stake</dt><dd>Trust, authorship, fairness in contribution</dd></div></dl>
+                  </article>
+                  <article class="deck-card" aria-roledescription="slide" aria-label="2 of 5: Caregiving">
+                    <span class="deck-num">02 / 05</span>
+                    <h4>Caregiving</h4>
+                    <dl class="deck-facts"><div><dt>Direct user</dt><dd>Caregiver</dd></div><div><dt>AI-assisted decision</dt><dd>Care advice, schedules, and coordination messages</dd></div><div><dt>Affected others</dt><dd>Care receiver</dd></div><div><dt>Relationship at stake</dt><dd>Autonomy, dignity, dependency, trust</dd></div></dl>
+                  </article>
+                  <article class="deck-card" aria-roledescription="slide" aria-label="3 of 5: Education">
+                    <span class="deck-num">03 / 05</span>
+                    <h4>Education</h4>
+                    <dl class="deck-facts"><div><dt>Direct user</dt><dd>Teacher</dd></div><div><dt>AI-assisted output</dt><dd>Feedback on student essays</dd></div><div><dt>Affected others</dt><dd>Students and families</dd></div><div><dt>Relationship at stake</dt><dd>Trust, fairness, educational judgment</dd></div></dl>
+                  </article>
+                  <article class="deck-card" aria-roledescription="slide" aria-label="4 of 5: Healthcare">
+                    <span class="deck-num">04 / 05</span>
+                    <h4>Healthcare</h4>
+                    <dl class="deck-facts"><div><dt>Direct user</dt><dd>Healthcare provider</dd></div><div><dt>AI-assisted output</dt><dd>Personalized treatment recommendations</dd></div><div><dt>Affected others</dt><dd>Patients</dd></div><div><dt>Relationship at stake</dt><dd>Trust, autonomy, and quality of care</dd></div></dl>
+                  </article>
+                  <article class="deck-card deck-card-open" aria-roledescription="slide" aria-label="5 of 5: What’s your case?">
+                    <span class="deck-q" aria-hidden="true">?</span>
+                    <h4>What’s your case?</h4>
+                  </article>
+                </div>
+                <div class="deck-controls">
+                  <div class="deck-dots"><button type="button" class="deck-dot" aria-label="Show case 1: Collaboration"></button><button type="button" class="deck-dot" aria-label="Show case 2: Caregiving"></button><button type="button" class="deck-dot" aria-label="Show case 3: Education"></button><button type="button" class="deck-dot" aria-label="Show case 4: Healthcare"></button><button type="button" class="deck-dot" aria-label="Show case 5: What’s your case?"></button></div>
+                </div>
+                <p class="visual-note">Illustrative case examples. Final workshop materials may differ.</p>
+                <p class="visually-hidden" aria-live="polite" id="deck-status"></p>
+              </div>
+            </article>
+
+            <!-- Activity 2 -->
+            <article id="activity-2" class="activity reveal">
+              <div class="activity-copy">
+                <svg class="spot" viewBox="0 0 240 150" role="img" aria-label="A person considers three floating prompt cards and picks one">
+                  <g filter="url(#grain)">
+                    <path d="M30 128 C4 86 30 30 96 22 C164 14 228 40 232 92 C236 140 176 152 112 150 C70 148 44 146 30 128 Z" fill="#DDF0E7" />
+                    <g transform="translate(6 40) scale(0.21)"><use href="#profile" fill="#9ED3BA" transform="translate(20 12)" /><use href="#hair" fill="#5B3B2E" /></g>
+                    <rect x="102" y="30" width="44" height="56" rx="9" transform="rotate(-12 124 58)" fill="#E7E0F7" />
+                    <rect x="146" y="44" width="46" height="58" rx="9" transform="rotate(3 169 73)" fill="#FCE1EB" />
+                    <rect x="194" y="28" width="38" height="50" rx="8" transform="rotate(12 213 53)" fill="#FFF3CE" />
+                  </g>
+                  <g fill="none" stroke="#1F2A44" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-sm)">
+                    <g transform="translate(6 40) scale(0.21)" stroke-width="9"><use href="#profile" /><path d="M216 168 q11 6 22 0" /></g>
+                    <rect x="146" y="44" width="46" height="58" rx="9" transform="rotate(3 169 73)" stroke-width="1.6" />
+                    <path d="M156 62 L182 63 M155 72 L176 73 M154 82 L180 84" stroke-width="1.4" />
+                    <path d="M113 50 L132 46 M114 60 L128 57" stroke-width="1.3" opacity="0.5" />
+                    <path d="M202 44 L220 47" stroke-width="1.3" opacity="0.5" />
+                    <path d="M170 116 l0 12 M164 122 l12 0" stroke="#E36F7E" stroke-width="1.8" />
+                  </g>
+                </svg>
+                <p class="activity-meta">Activity 2 · 60 min</p>
+                <h3>Exploring Research and Design Opportunities</h3>
+                <p>
+                  Choose one research or design opportunity from your case and develop it into a concrete idea. Weigh its
+                  tradeoffs for direct users and affected others, and consider how it could be developed, studied, or evaluated.
+                </p>
+              </div>
+              <div class="activity-visual prompt-set" aria-label="Example prompts">
+                <ul class="prompt-grid">
+                  <li class="prompt-card tint-lavender">
+                    <span class="prompt-label">01 / AI Models &amp; Evaluation</span>
+                    <p>How can AI models account for affected others?</p>
+                  </li>
+                  <li class="prompt-card tint-pink">
+                    <span class="prompt-label">02 / Interaction Design</span>
+                    <p>How can we help users account for affected others?</p>
+                  </li>
+                  <li class="prompt-card tint-mint">
+                    <span class="prompt-label">03 / Broader Support</span>
+                    <p>What support is needed beyond AI and its users?</p>
+                  </li>
+                </ul>
+              </div>
+            </article>
+
+            <!-- Activity 3 -->
+            <article id="activity-3" class="activity reveal">
+              <div class="activity-copy">
+                <svg class="spot" viewBox="0 0 240 150" role="img" aria-label="Three people gathered together, their threads of thought converging into one shared point">
+                  <g filter="url(#grain)">
+                    <path d="M22 124 C2 80 40 36 112 34 C186 32 238 66 230 110 C222 150 150 156 100 152 C58 148 34 142 22 124 Z" fill="#E7E0F7" />
+                    <g transform="translate(4 62) scale(0.18)"><use href="#profile" fill="#F59284" transform="translate(20 12)" /><use href="#hair" fill="#D9627F" /></g>
+                    <g transform="translate(236 62) scale(-0.18 0.18)"><use href="#profile" fill="#C9BCF0" transform="translate(20 12)" /><use href="#hair" fill="#8F7FD6" /></g>
+                    <g transform="translate(96 84) scale(0.14)"><use href="#profile" fill="#F6B98A" transform="translate(20 12)" /><use href="#hair" fill="#7A5240" /></g>
+                    <circle cx="120" cy="30" r="10" fill="url(#orb-fill)" />
+                  </g>
+                  <circle cx="120" cy="30" r="16" fill="url(#orb-fill)" filter="url(#glow-sm)" opacity="0.7" />
+                  <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#wobble-sm)">
+                    <g transform="translate(4 62) scale(0.18)" stroke="#1F2A44" stroke-width="10"><use href="#profile" /></g>
+                    <g transform="translate(236 62) scale(-0.18 0.18)" stroke="#1F2A44" stroke-width="10"><use href="#profile" /></g>
+                    <g transform="translate(96 84) scale(0.14)" stroke="#1F2A44" stroke-width="13"><use href="#profile" /></g>
+                    <path d="M46 70 C60 40 90 30 110 32" stroke="#E36F7E" stroke-width="1.6" />
+                    <path d="M194 70 C180 40 150 30 130 32" stroke="#9C8CE0" stroke-width="1.6" />
+                    <path d="M118 88 C112 66 118 52 120 42" stroke="#F6AA64" stroke-width="1.6" />
+                  </g>
+                </svg>
+                <p class="activity-meta">Activity 3 · 20 min</p>
+                <h3>Sharing and Collective Reflection</h3>
+                <p>
+                  Each group shares its idea and one key research question. Together, we identify common and context-specific
+                  opportunities, examine tensions across approaches, and surface open questions.
+                </p>
+              </div>
+              <div class="activity-visual sticky-wall" aria-label="Example of a shared reflection board">
+                <ul class="stickies">
+                  <li class="tint-yellow">Common opportunities</li>
+                  <li class="tint-pink">Context-specific opportunities</li>
+                  <li class="tint-mint">Tensions across approaches</li>
+                  <li class="tint-lavender">Open questions</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+
+        </section>
+
+        <!-- ============ WHO SHOULD COME ============ -->
+        <section id="attend" class="content-section" aria-labelledby="attend-title">
+          <div class="section-head reveal">
+            <p class="eyebrow">Who Should Come</p>
+            <h2 id="attend-title">You Belong in This Conversation</h2>
+            <p class="lead">
+              We bring together researchers and practitioners from academia, industry, and nonprofits, alongside community
+              partners and individuals, and welcome diverse backgrounds, domains, methods, and perspectives.
             </p>
           </div>
 
-          <div class="cfp-submission">
-            <p>
-              <strong>Submission Requirements:</strong> Please submit one of the following through Google Form:
+          <div class="card-grid card-grid-3">
+            <article class="who-card reveal">
+              <h3>Researchers</h3>
+              <p>Working on human–AI interaction, responsible AI, AI development and evaluation, participatory design, and related areas.</p>
+            </article>
+
+            <article class="who-card reveal">
+              <h3>Designers &amp; Practitioners</h3>
+              <p>Interested in designing and deploying AI systems that affect multiple stakeholders.</p>
+            </article>
+
+            <article class="who-card reveal">
+              <h3>Community Partners &amp; Individuals</h3>
+              <p>Bringing firsthand, professional, or research experience of being affected by others’ GenAI use.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- ============ CALL FOR PARTICIPATION ============ -->
+        <section id="cfp" class="content-section cfp-section" aria-labelledby="cfp-title">
+          <div class="section-head reveal">
+            <p class="eyebrow">Get Involved</p>
+            <h2 id="cfp-title">Call for Participation</h2>
+            <p class="lead">
+              We invite contributions exploring how one person’s use of generative AI affects others and their relationships,
+              and how AI systems, interactions, and broader support can better account for those affected.
             </p>
-            <div class="submission-types">
-              <article class="submission-card">
+          </div>
+
+          <h3 class="subhead reveal">Submit one of the following through Google Form</h3>
+          <div class="card-grid card-grid-3">
+            <article class="submission-card reveal">
+              <div class="submission-head art-placeholder ph-a">
                 <h4>Position Paper</h4>
                 <span class="submission-length">1–3 pages</span>
-                <p>
-                  Present your motivation and a relevant case and its challenges, design concept, or research approach to an
-                  open question using the ACM Master Article Format.
-                </p>
-              </article>
-              <article class="submission-card">
+              </div>
+              <p>
+                Present your motivation and a relevant case and its challenges, design concept, or research approach to an
+                open question using the ACM Master Article Format.
+              </p>
+            </article>
+            <article class="submission-card reveal">
+              <div class="submission-head art-placeholder ph-b">
                 <h4>Statement of Interest</h4>
                 <span class="submission-length">1–2 pages</span>
-                <p>
-                  Describe your motivation, relevant research, practice, community, or lived experience, and expected
-                  contribution.
-                </p>
-              </article>
-              <article class="submission-card">
+              </div>
+              <p>
+                Describe your motivation, relevant research, practice, community, or lived experience, and expected
+                contribution.
+              </p>
+            </article>
+            <article class="submission-card reveal">
+              <div class="submission-head art-placeholder ph-c">
                 <h4>Concurrent Submission</h4>
                 <span class="submission-length">Work under review or published</span>
-                <p>
-                  Submit relevant work under review, accepted, or recently published elsewhere, with a brief statement of its
-                  relevance and your motivation for participating.
-                </p>
-              </article>
-            </div>
-            <p class="final-copy">
-              Submissions will be selected based on relevance and potential contribution while seeking diversity in backgrounds, domains, methods, and perspectives. We expect approximately 30 participants. At least one author of each accepted submission must attend the workshop. At least two workshop organizers will be present to facilitate the workshop. The workshop will also be open to CHI attendees, subject to capacity. With authors' permission, accepted position papers will be published on the workshop website and archived through CEUR-WS or arXiv.
+              </div>
+              <p>
+                Submit relevant work under review, accepted, or recently published elsewhere, with a brief statement of its
+                relevance and your motivation for participating.
+              </p>
+            </article>
+          </div>
+
+          <div class="cfp-action reveal">
+            <a class="form-button form-button-lg" href="https://forms.gle/64aDKgznTtzQQNy68" target="_blank" rel="noreferrer">
+              Submit via Google Form<span class="visually-hidden"> (opens in a new tab)</span>
+              <svg class="form-button-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </a>
+          </div>
+
+          <ul class="requirement-list reveal">
+            <li>Submissions are selected for relevance and potential contribution, seeking diversity in backgrounds, domains, methods, and perspectives.</li>
+            <li>At least one author of each accepted submission must attend the workshop.</li>
+            <li>We expect approximately 30 participants. The workshop is also open to CHI attendees, subject to capacity.</li>
+            <li>With authors’ permission, accepted position papers will be published on the workshop website and archived through CEUR-WS or arXiv.</li>
+          </ul>
+        </section>
+
+        <!-- ============ WORKSHOP PROPOSAL ============ -->
+        <section id="proposal" class="content-section proposal-section" aria-label="Workshop proposal">
+          <div class="proposal-card reveal">
+            <p class="proposal-lead">
+              <strong>Workshop proposal:</strong>
+              <a class="proposal-title" href="./assets/human-ai-human-chi27-workshop-proposal.pdf" target="_blank" rel="noopener">From Human–AI to Human–AI–Human: Designing Generative AI for Users and the People Affected by Their Use</a>
+              (PDF, 6 pages). To appear in the Extended Abstracts of CHI 2027, licensed CC BY 4.0.
             </p>
-            <div class="form-button-row">
-              <a class="form-button" href="https://forms.gle/64aDKgznTtzQQNy68" target="_blank" rel="noreferrer">
-                Submit via Google Form
-                <svg class="form-button-arrow" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M5 12h14M13 6l6 6-6 6" />
-                </svg>
+            <a class="proposal-preview" href="./assets/human-ai-human-chi27-workshop-proposal.pdf" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+              <img src="./assets/proposal-page1.webp" alt="" width="1000" height="1294" loading="lazy" />
+            </a>
+            <div class="proposal-meta">
+              <a class="proposal-download" href="./assets/human-ai-human-chi27-workshop-proposal.pdf" download>
+                <span aria-hidden="true">↓</span> Download PDF
               </a>
+              <span class="proposal-size">6 pages · 478 KB</span>
             </div>
           </div>
         </section>
 
-        <section id="activities" class="content-section activities-section">
-          <h2>Workshop Activities</h2>
-
-          <div class="timeline">
-            <div class="timeline-item timeline-session">
-              <div class="timeline-marker-wrap">
-                <span class="timeline-line"></span>
-              </div>
-              <div class="timeline-content">
-                <h4>Session 1 <span class="time-sep">|</span> 80 min</h4>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker-wrap">
-                <span class="timeline-line"></span>
-                <span class="timeline-dot"></span>
-              </div>
-              <div class="timeline-content">
-                <h3>Introduction &amp; Framing <span class="time-sep">|</span> 30 min</h3>
-                <p>
-                  Welcome, participant introductions, and a brief overview of the workshop goals, emerging research, and
-                  activities.
-                </p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker-wrap">
-                <span class="timeline-line"></span>
-                <span class="timeline-dot"></span>
-              </div>
-              <div class="timeline-content">
-                <h3>Activity 1: Mapping the Problem Space <span class="time-sep">|</span> 50 min</h3>
-                <p>
-                  In small groups, participants will examine cases where GenAI use affects others, mapping the direct user,
-                  affected others, their relationships, and the AI-assisted decisions, actions, or outputs involved. Groups
-                  will identify key impacts and challenges, surface empirical questions and methods, and compare cases to
-                  identify recurring and context-specific challenges. The activity will conclude with a brief lightning
-                  share.
-                </p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker-wrap">
-                <span class="timeline-line"></span>
-                <span class="timeline-dot"></span>
-              </div>
-              <div class="timeline-content">
-                <h3>Break <span class="time-sep">|</span> 20 min</h3>
-                <p>
-                  Informal networking and continued conversation.
-                </p>
-              </div>
-            </div>
-
-            <div class="timeline-item timeline-session">
-              <div class="timeline-marker-wrap">
-                <span class="timeline-line"></span>
-              </div>
-              <div class="timeline-content">
-                <h4>Session 2 <span class="time-sep">|</span> 90 min</h4>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker-wrap">
-                <span class="timeline-line"></span>
-                <span class="timeline-dot"></span>
-              </div>
-              <div class="timeline-content">
-                <h3>Activity 2: Exploring Interaction Concepts and Their Implications <span class="time-sep">|</span> 40 min</h3>
-                <p>
-                  Building on the cases and questions identified in Activity 1, each group will select a prompt and explore
-                  AI interactions and interventions that help direct users account for affected others, enable affected
-                  others to shape or contest GenAI use, or mediate among multiple parties. Groups will sketch an interaction
-                  concept, consider the tensions and tradeoffs it may raise for direct users, affected others, and their
-                  relationships, and discuss how its effects could be studied and evaluated. The activity will conclude with
-                  a brief lightning share.
-                </p>
-              </div>
-            </div>
-
-            <div class="timeline-item">
-              <div class="timeline-marker-wrap">
-                <span class="timeline-line"></span>
-                <span class="timeline-dot"></span>
-              </div>
-              <div class="timeline-content">
-                <h3>Activity 3: Looking Beyond the Interface <span class="time-sep">|</span> 40 min</h3>
-                <p>
-                  Groups will examine where interaction-level approaches may be insufficient for accounting for affected
-                  others and their relationships, and explore broader forms of support beyond individual users and
-                  interaction design. These may include organizational and community support, as well as AI system and model
-                  development. The activity will conclude with a brief lightning share of key directions.
-                </p>
-              </div>
-            </div>
-
-            <div class="timeline-item last-item">
-              <div class="timeline-marker-wrap">
-                <span class="timeline-dot"></span>
-              </div>
-              <div class="timeline-content">
-                <h3>Closing <span class="time-sep">|</span> 10 min</h3>
-                <p>
-                  We will revisit insights across the three activities, discuss next steps for documenting and sharing
-                  workshop outcomes, and identify opportunities for continued collaboration.
-                </p>
-              </div>
-            </div>
+        <!-- ============ ORGANIZERS ============ -->
+        <section id="team" class="content-section" aria-labelledby="team-title">
+          <div class="section-head reveal">
+            <p class="eyebrow">The Team</p>
+            <h2 id="team-title">Organizers</h2>
           </div>
-        </section>
-
-        <section id="team" class="content-section">
-          <h2>Organizers</h2>
-          <div class="organizer-list">
-            <div class="organizer-item">
-              <div class="organizer-avatar-wrap">
+          <ul class="organizer-list">
+            <li class="organizer-item reveal">
+              <a class="organizer-avatar-wrap" href="https://jinikimhci.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <img
                   src="https://www.hcii.cmu.edu/sites/default/files/styles/person_portrait_image/public/2026-09/Jini-Kim.jpg.webp?h=1160569d&itok=I-Fd6KXX"
-                  alt="Jini Kim portrait"
-                  class="organizer-avatar"
+                  alt="Portrait of Jini Kim"
+                  class="organizer-avatar avatar-zoom"
+                  loading="lazy"
                 />
-              </div>
-              <h3>Jini Kim</h3>
+              </a>
+              <h3><a href="https://jinikimhci.github.io/" target="_blank" rel="noopener">Jini Kim<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
               <p class="organizer-role">Ph.D. Student</p>
               <p class="organizer-affiliation">Carnegie Mellon University</p>
-            </div>
-            <div class="organizer-item">
-              <div class="organizer-avatar-wrap">
+            </li>
+            <li class="organizer-item reveal">
+              <a class="organizer-avatar-wrap" href="https://www.microsoft.com/en-us/research/people/anthie/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <img
                   src="https://designandwellbeing.com/images/anja_webpage3.jpg"
-                  alt="Anja Thieme portrait"
+                  alt="Portrait of Anja Thieme"
                   class="organizer-avatar"
+                  loading="lazy"
                 />
-              </div>
-              <h3>Anja Thieme</h3>
+              </a>
+              <h3><a href="https://www.microsoft.com/en-us/research/people/anthie/" target="_blank" rel="noopener">Anja Thieme<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
               <p class="organizer-role">Principal Researcher in Human-Centred AI</p>
               <p class="organizer-affiliation">Microsoft Research</p>
-            </div>
-            <div class="organizer-item">
-              <div class="organizer-avatar-wrap">
+            </li>
+            <li class="organizer-item reveal">
+              <a class="organizer-avatar-wrap" href="https://lauravardoulakis.github.io/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <img
                   src="https://lauravardoulakis.github.io/LV.jpg"
-                  alt="Laura Vardoulakis portrait"
-                  class="organizer-avatar"
+                  alt="Portrait of Laura Vardoulakis"
+                  class="organizer-avatar avatar-zoom"
+                  loading="lazy"
                 />
-              </div>
-              <h3>Laura Vardoulakis</h3>
+              </a>
+              <h3><a href="https://lauravardoulakis.github.io/" target="_blank" rel="noopener">Laura Vardoulakis<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
               <p class="organizer-role">Senior Staff User Experience Researcher</p>
               <p class="organizer-affiliation">Google Research</p>
-            </div>
-            <div class="organizer-item">
-              <div class="organizer-avatar-wrap">
+            </li>
+            <li class="organizer-item reveal">
+              <a class="organizer-avatar-wrap" href="https://profiles.stanford.edu/hariharan-subramonyam" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <img
                   src="https://haridecoded.com/images/me_circle.png"
-                  alt="Hari Subramonyam portrait"
+                  alt="Portrait of Hari Subramonyam"
                   class="organizer-avatar avatar-hari"
+                  loading="lazy"
                 />
-              </div>
-              <h3>Hari Subramonyam</h3>
+              </a>
+              <h3><a href="https://profiles.stanford.edu/hariharan-subramonyam" target="_blank" rel="noopener">Hari Subramonyam<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
               <p class="organizer-role">Assistant Professor</p>
               <p class="organizer-affiliation">Stanford University</p>
-            </div>
-            <div class="organizer-item">
-              <div class="organizer-avatar-wrap">
+            </li>
+            <li class="organizer-item reveal">
+              <a class="organizer-avatar-wrap" href="https://galaxytourist.notion.site/Hwajung-Hong-cc10b0291bbe4ca38dbf4882cd687423" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <img
                   src="./assets/organizers/hwajung-hong.jpg"
-                  alt="Hwajung Hong portrait"
+                  alt="Portrait of Hwajung Hong"
                   class="organizer-avatar avatar-hwajung"
+                  loading="lazy"
                 />
-              </div>
-              <h3>Hwajung Hong</h3>
+              </a>
+              <h3><a href="https://galaxytourist.notion.site/Hwajung-Hong-cc10b0291bbe4ca38dbf4882cd687423" target="_blank" rel="noopener">Hwajung Hong<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
               <p class="organizer-role">Associate Professor</p>
               <p class="organizer-affiliation">KAIST</p>
-            </div>
-            <div class="organizer-item">
-              <div class="organizer-avatar-wrap">
+            </li>
+            <li class="organizer-item reveal">
+              <a class="organizer-avatar-wrap" href="https://cde.nus.edu.sg/dd/staff/dasom-choi/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <img
                   src="https://www.dasomchoi.com/images/profile%20side.png"
-                  alt="Dasom Choi portrait"
+                  alt="Portrait of Dasom Choi"
                   class="organizer-avatar avatar-dasom"
+                  loading="lazy"
                 />
-              </div>
-              <h3>Dasom Choi</h3>
+              </a>
+              <h3><a href="https://cde.nus.edu.sg/dd/staff/dasom-choi/" target="_blank" rel="noopener">Dasom Choi<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
               <p class="organizer-role">Assistant Professor</p>
               <p class="organizer-affiliation">National University of Singapore</p>
-            </div>
-            <div class="organizer-item">
-              <div class="organizer-avatar-wrap">
-                <img
-                  src="https://www.hcii.cmu.edu/sites/default/files/styles/person_portrait_image/public/migrated_files/jodi_lores_scs.jpg.webp?h=0f09c2f2&itok=Pg5GLamN"
-                  alt="Jodi Forlizzi portrait"
-                  class="organizer-avatar"
-                />
-              </div>
-              <h3>Jodi Forlizzi</h3>
-              <p class="organizer-role">Herbert A. Simon Professor</p>
-              <p class="organizer-affiliation">Carnegie Mellon University</p>
-            </div>
-            <div class="organizer-item">
-              <div class="organizer-avatar-wrap">
+            </li>
+            <li class="organizer-item reveal">
+              <a class="organizer-avatar-wrap" href="https://www.andrew.cmu.edu/user/hongs/" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
                 <img
                   src="https://www.hcii.cmu.edu/sites/default/files/styles/person_portrait_image/public/images/person/hong-shen.jpeg.webp?h=b1093da3&itok=hnGqxFiA"
-                  alt="Hong Shen portrait"
+                  alt="Portrait of Hong Shen"
                   class="organizer-avatar"
+                  loading="lazy"
                 />
-              </div>
-              <h3>Hong Shen</h3>
+              </a>
+              <h3><a href="https://www.andrew.cmu.edu/user/hongs/" target="_blank" rel="noopener">Hong Shen<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
               <p class="organizer-role">Assistant Professor</p>
               <p class="organizer-affiliation">Carnegie Mellon University</p>
-            </div>
-          </div>
+            </li>
+            <li class="organizer-item reveal">
+              <a class="organizer-avatar-wrap" href="https://scholar.google.com/citations?user=Hyhp_zUAAAAJ" target="_blank" rel="noopener" tabindex="-1" aria-hidden="true">
+                <img
+                  src="https://www.hcii.cmu.edu/sites/default/files/styles/person_portrait_image/public/migrated_files/jodi_lores_scs.jpg.webp?h=0f09c2f2&itok=Pg5GLamN"
+                  alt="Portrait of Jodi Forlizzi"
+                  class="organizer-avatar"
+                  loading="lazy"
+                />
+              </a>
+              <h3><a href="https://scholar.google.com/citations?user=Hyhp_zUAAAAJ" target="_blank" rel="noopener">Jodi Forlizzi<span class="visually-hidden"> (opens in a new tab)</span></a></h3>
+              <p class="organizer-role">Herbert A. Simon Professor</p>
+              <p class="organizer-affiliation">Carnegie Mellon University</p>
+            </li>
+          </ul>
         </section>
       </main>
 
-      <div class="logo-strip" aria-label="Institutional logos">
+      <div class="logo-strip">
         <img
           class="footer-logo combined-logo"
           src="./assets/logos.png"
-          alt="Workshop institutional logos"
+          alt="Logos of the organizers' institutions"
         />
       </div>
 
-      <footer class="footer">
-        <span>From Human-AI to Human-AI-Human</span>
-        <span>CHI 2027 Workshop</span>
-      </footer>
     </div>
 
+    <footer class="footer">
+      <div class="site-shell">
+        <div class="footer-main">
+          <div class="footer-info">
+            <p class="footer-title">From Human–AI to <span class="highlight-text">Human–AI–Human</span></p>
+            <p>CHI 2027 Workshop · Pittsburgh, PA, USA</p>
+            <p>Contact: <a href="mailto:jinik@andrew.cmu.edu">jinik@andrew.cmu.edu</a></p>
+          </div>
+          <a class="footer-chi" href="https://chi2027.acm.org/" target="_blank" rel="noopener">
+            <img src="assets/chi2027-logo.svg" alt="CHI 2027" />
+            <span class="visually-hidden"> (opens the CHI 2027 website in a new tab)</span>
+          </a>
+        </div>
+        <p class="footer-copy">© 2027 Human–AI–Human Workshop Organizers.</p>
+      </div>
+    </footer>
+
     <script>
+      // ---- Submission countdown ----
       const countdownEls = {
         days: document.getElementById('countdown-days'),
         hours: document.getElementById('countdown-hours'),
@@ -486,6 +619,147 @@
 
       updateCountdown();
       setInterval(updateCountdown, 30000);
+
+
+      // ---- Example case carousel (Activity 1) ----
+      (function () {
+        const deck = document.querySelector('.deck');
+        if (!deck) return;
+        const cards = Array.from(deck.querySelectorAll('.deck-card'));
+        const dots = Array.from(document.querySelectorAll('.deck-dot'));
+        const status = document.getElementById('deck-status');
+        const titles = cards.map((c) => c.getAttribute('aria-label').split(': ')[1]);
+        let order = cards.map((_, i) => i); // order[0] is the front card
+        let busy = false;
+
+        function render(announce) {
+          order.forEach((cardIndex, pos) => {
+            const card = cards[cardIndex];
+            card.dataset.pos = pos;
+            const front = pos === 0;
+            card.setAttribute('aria-hidden', String(!front));
+            card.inert = !front;
+          });
+          dots.forEach((dot, i) => dot.setAttribute('aria-current', String(i === order[0])));
+          if (announce) status.textContent = `Case ${order[0] + 1} of ${cards.length}: ${titles[order[0]]}`;
+        }
+
+        function next() {
+          if (busy) return;
+          busy = true;
+          const front = cards[order[0]];
+          front.classList.add('is-leaving');
+          order.push(order.shift());
+          render(true);
+          setTimeout(() => { front.classList.remove('is-leaving'); busy = false; }, 380);
+        }
+
+        function prev() {
+          if (busy) return;
+          busy = true;
+          const back = cards[order[order.length - 1]];
+          back.style.transition = 'none';
+          back.classList.add('is-leaving');
+          void back.offsetWidth;
+          back.style.transition = '';
+          order.unshift(order.pop());
+          render(true);
+          requestAnimationFrame(() => {
+            back.classList.remove('is-leaving');
+            setTimeout(() => { busy = false; }, 380);
+          });
+        }
+
+        function goTo(i) {
+          if (i === order[0]) return;
+          while (order[0] !== i) order.push(order.shift());
+          render(true);
+        }
+
+        dots.forEach((dot, i) => dot.addEventListener('click', () => goTo(i)));
+        deck.closest('.carousel').addEventListener('keydown', (e) => {
+          if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+          if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+        });
+
+        // tap the front card to shuffle; swipe left/right to move through the deck
+        let startX = null;
+        deck.addEventListener('pointerdown', (e) => { startX = e.clientX; });
+        deck.addEventListener('pointerup', (e) => {
+          if (startX === null) return;
+          const dx = e.clientX - startX;
+          startX = null;
+          if (dx < -40) next();
+          else if (dx > 40) prev();
+          else if (Math.abs(dx) < 8) next();
+        });
+
+        render(false);
+      })();
+
+      // ---- About headline: letters of the accent line ripple up one after another ----
+      (function () {
+        const el = document.querySelector('.about-title-accent');
+        if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        const text = el.textContent.trim();
+        const stops = [[238, 125, 158], [245, 146, 132], [246, 170, 100]];
+        const colorAt = (f) => {
+          const k = f < 0.5 ? 0 : 1;
+          const t = f < 0.5 ? f / 0.5 : (f - 0.5) / 0.5;
+          return 'rgb(' + stops[k].map((v, i) => Math.round(v + (stops[k + 1][i] - v) * t)).join(',') + ')';
+        };
+        const sr = document.createElement('span');
+        sr.className = 'visually-hidden';
+        sr.textContent = text;
+        const vis = document.createElement('span');
+        vis.setAttribute('aria-hidden', 'true');
+        const n = text.length;
+        let i = 0;
+        text.split(' ').forEach((word, w) => {
+          if (w) { vis.appendChild(document.createTextNode(' ')); i++; }
+          const ws = document.createElement('span');
+          ws.className = 'about-word';
+          for (const ch of word) {
+            const c = document.createElement('span');
+            c.className = 'about-char';
+            c.textContent = ch;
+            c.style.setProperty('--i', i);
+            c.style.color = colorAt(i / (n - 1));
+            ws.appendChild(c);
+            i++;
+          }
+          vis.appendChild(ws);
+        });
+        el.textContent = '';
+        el.append(sr, vis);
+        el.classList.add('is-split');
+
+        // play once the line has scrolled up into comfortable reading position (not as soon as it peeks in)
+        if (!('IntersectionObserver' in window)) { el.classList.add('is-playing'); return; }
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) { el.classList.add('is-playing'); io.disconnect(); }
+          });
+        }, { rootMargin: '0px 0px -18% 0px', threshold: 1 });
+        io.observe(el);
+      })();
+
+      // ---- Gentle reveal on scroll (skipped entirely for reduced motion) ----
+      const reveals = document.querySelectorAll('.reveal');
+      const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduceMotion || !('IntersectionObserver' in window)) {
+        reveals.forEach((el) => el.classList.add('is-visible'));
+      } else {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+        reveals.forEach((el) => io.observe(el));
+      }
     </script>
   </body>
 </html>
