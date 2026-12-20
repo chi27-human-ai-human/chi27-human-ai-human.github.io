@@ -1283,14 +1283,8 @@ h1, h2, h3, h4 { color: var(--navy); }
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 18%;
 }
 
-/* per-photo framing (kept from the original site) */
-.organizer-avatar.avatar-zoom { object-position: center 15%; transform: scale(1.12); }
-.organizer-avatar.avatar-hwajung { object-position: center center; }
-.organizer-avatar.avatar-hari { object-position: center center; transform: scale(1.1); }
-.organizer-avatar.avatar-dasom { object-position: center 22%; }
 
 .organizer-item h3 {
   margin: 0 0 6px;
